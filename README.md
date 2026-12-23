@@ -24,6 +24,11 @@
 - [x] extra/stlink
     Firmware programmer for STM32 STLINK v1/v2 protocol
 - [x] OpenOcd
+    Debugging, in-system programming and boundary-scan testing for embedded target devices
+
+```bash
+    sudo pacman -S --needed arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-newlib arm-none-eabi-gdb openocd stlink
+```
 
 ### Some Debug commands ###
 [openOCD General-Commands](https://openocd.org/doc/html/index.html)

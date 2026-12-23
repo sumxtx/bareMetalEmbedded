@@ -2,8 +2,9 @@ ENTRY(Reset_Handler)
 
 MEMORY
 {
-  FLASH(rx):ORIGIN =0x08000000,LENGTH =1024K
-  SRAM(rwx):ORIGIN =0x20000000,LENGTH =128K
+  /* STM32F410RB (RM0401 2.3): 128KB Flash, 32KB SRAM */
+  FLASH(rx):ORIGIN =0x08000000,LENGTH =128K
+  SRAM(rwx):ORIGIN =0x20000000,LENGTH =32K
 }
 
 
@@ -11,7 +12,7 @@ SECTIONS
 {
   .text :
   {
-    *(.isr_vector)
+    KEEP(*(.isr_vector))
       *(.text)
       *(.text.*)
       *(.init)

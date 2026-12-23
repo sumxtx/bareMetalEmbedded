@@ -76,15 +76,21 @@ void idle_task(void)
 }
 
 
+/* NUCLEO-F410RB has a single user LED (LD2, PA5).
+ * Task1 blinks it at 1 Hz: the "hello world".
+ * Tasks 2-4 still run under the scheduler and bump counters you can
+ * watch from GDB (e.g. "p task_counters") to see the context switches. */
+volatile uint32_t task_counters[4];
+
 void task1_handler(void)
 {
 	while(1)
 	{
-		//printf("Task1 is executing\n");
-		led_on(LED_GREEN);
-		task_delay(1000);
-		led_off(LED_GREEN);
-		task_delay(1000);
+		led_on(LED_LD2);
+		task_delay(500);
+		led_off(LED_LD2);
+		task_delay(500);
+		task_counters[0]++;
 	}
 
 }
@@ -93,10 +99,7 @@ void task2_handler(void)
 {
 	while(1)
 	{
-		//printf("Task2 is executing\n");
-		led_on(LED_ORANGE);
-		task_delay(1000);
-		led_off(LED_ORANGE);
+		task_counters[1]++;
 		task_delay(1000);
 	}
 
@@ -106,27 +109,19 @@ void task3_handler(void)
 {
 	while(1)
 	{
-		//printf("Task3 is executing\n");
-		led_on(LED_BLUE);
-		task_delay(250);
-		led_off(LED_BLUE);
+		task_counters[2]++;
 		task_delay(250);
 	}
 
 }
 
 void task4_handler(void)
-
 {
 	while(1)
 	{
-		//printf("Task4 is executing\n");
-		led_on(LED_RED);
-		task_delay(125);
-		led_off(LED_RED);
+		task_counters[3]++;
 		task_delay(125);
 	}
-
 
 }
 

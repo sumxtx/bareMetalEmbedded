@@ -10,7 +10,7 @@
 #define SIZE_SCHED_STACK         1024U
 
 #define SRAM_START               0x20000000U
-#define SIZE_SRAM                ( (128) * (1024))
+#define SIZE_SRAM                ( (32) * (1024))   /* STM32F410RB: 32KB */
 #define SRAM_END                 ((SRAM_START) + (SIZE_SRAM) )
 
 #define T1_STACK_START           SRAM_END
@@ -31,8 +31,8 @@
 #define TASK_READY_STATE  0x00
 #define TASK_BLOCKED_STATE  0XFF
 
-#define INTERRUPT_DISABLE()  do{__asm volatile ("MOV R0,#0x1"); asm volatile("MSR PRIMASK,R0"); } while(0)
+#define INTERRUPT_DISABLE()  do{ __asm volatile ("CPSID I" ::: "memory"); } while(0)
 
-#define INTERRUPT_ENABLE()  do{__asm volatile ("MOV R0,#0x0"); asm volatile("MSR PRIMASK,R0"); } while(0)
+#define INTERRUPT_ENABLE()   do{ __asm volatile ("CPSIE I" ::: "memory"); } while(0)
 
 #endif /* MAIN_H_ */
